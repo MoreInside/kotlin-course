@@ -10,6 +10,11 @@ fun main() {
     //2.
     println(checkNumbers02(5831L))
 
+    //3.
+    println(listOf(1, 2, 3, 2, 4, 1, 1).checkNumbers03())
+    println(listOf(5, 5, 5, 5).checkNumbers03())
+    println(listOf(1, 2, 3, 4, 5).checkNumbers03())
+
 }
 
 //1. Создай функцию, которая принимает список чисел и возвращает среднее арифметическое всех чётных чисел этого списка.
@@ -86,11 +91,66 @@ val checkTest06 = { chislo: Long ->
     require(chislo > 0) { "Число должно быть больше нуля!" }
     chislo.toString().map { it.digitToInt() }.sum()
 }
+
 //3. Создай функцию-расширение списка чисел, которая будет возвращать множество дубликатов чисел
 //(встречающихся в списке более одного раза).
 //a) Создай аналогичную анонимную функцию.
 //b) Создай аналогичное лямбда выражение с указанием типа.
 //c) Проверь, что лямбда выражение работает правильно с помощью нескольких наборов данных.
 fun List<Int>.checkNumbers03(): Set<Int> {
+    require(this.isNotEmpty()) { "Упс, список пуст!" }
 
+    val duplicates = mutableSetOf<Int>()
+
+    for (number in this) {
+        if (this.count { it == number } > 1) {
+            duplicates.add(number)
+        }
+    }
+    return duplicates
+}
+
+//анонимная функция
+val checkTest07 = fun(list: List<Int>): Set<Int> {
+    require(list.isNotEmpty()) { "Упс, список пуст!" }
+
+    val duplicates = mutableSetOf<Int>()
+
+    for (number in list) {
+        if (list.count { it == number } > 1) {
+            duplicates.add(number)
+        }
+    }
+
+    return duplicates
+}
+
+//лямбда с явным типом
+val checkTest08: (List<Int>) -> Set<Int> = { list ->
+    require(list.isNotEmpty()) { "Упс, список пуст!" }
+
+    val duplicates = mutableSetOf<Int>()
+
+    for (number in list) {
+        if (list.count { it == number } > 1) {
+            duplicates.add(number)
+        }
+    }
+
+    duplicates
+}
+
+//лямбда без явного типа
+val checkTest09 = { list: List<Int> ->
+    require(list.isNotEmpty()) { "Упс, список пуст!" }
+
+    val duplicates = mutableSetOf<Int>()
+
+    for (number in list) {
+        if (list.count { it == number } > 1) {
+            duplicates.add(number)
+        }
+    }
+
+    duplicates
 }
