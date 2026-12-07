@@ -49,9 +49,9 @@ fun main() {
     }
 
     val employees = with(persona) {
-        Employee(name, age, "Front dev").also {
+        Employee(name, age, "iOS dev").also {
             it.email = email
-            it.department = "dep2"
+            it.department = "DEVELOPERS"
         }
     }
 
