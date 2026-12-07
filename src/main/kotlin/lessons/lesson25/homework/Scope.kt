@@ -20,7 +20,7 @@ fun main() {
     val employee = Employee("Анна", 25, "QA")
     employee.apply {
         email = "anna@mail.com"
-        department = "IT"
+        department = "IT_DEP"
     }
 
 
@@ -51,23 +51,20 @@ fun main() {
     val employees = with(persona) {
         Employee(name, age, "iOS dev").also {
             it.email = email
-            it.department = "DEVELOPERS"
+            it.department = "FRONT_DEV"
         }
     }
 
 
     //==== Задание 5. Использование run для преобразования и инициализации Employee ====
     // Перепиши предыдущую задачу на использование run вместо with.
-
-
-    //==== Задание 6. Использование let для безопасного преобразования Person в Employee ====
-    // Создайте функцию toEmployee, которая расширяет класс Person,
-    // который может быть null.
-    // В функции используйте функцию let для создания Employee,
-    // только если объект Person не null.
-    // В противном случае возвращается null.
+    persona.run {
+        Employee(name, age, "iOS dev").also {
+            it.email = email
+            it.department = "FRONT_DEV"
+        }
+    }
 }
-
 
 //==== Задание 1. Функция высшего порядка ====
 // Создайте функцию timeTracker, которая принимает другую функцию
@@ -114,5 +111,21 @@ fun printPerson(person: Person) {
             Email: $email
             """.trimIndent()
         )
+    }
+}
+
+//==== Задание 6. Использование let для безопасного преобразования Person в Employee ====
+// Создайте функцию toEmployee, которая расширяет класс Person,
+// который может быть null.
+// В функции используйте функцию let для создания Employee,
+// только если объект Person не null.
+// В противном случае возвращается null.
+
+fun Person?.toEmployee(position: String, depart: String): Employee? {
+    return this?.let {
+        Employee(it.name, it.age, position).apply {
+            email = it.email
+            department = depart
+        }
     }
 }
