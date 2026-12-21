@@ -60,28 +60,6 @@ fun main() {
     printFormatted(zonedDateTime)
     printFormatted(offsetDateTime)
 
-//6. Создайте функцию identifyGeneration, которая расширяет класс LocalDate и печатает строку,
-// определяющую, к какому поколению принадлежит человек родившийся в эту дату: "Бумер"
-// для тех, кто родился с 1946 по 1964 год включительно, и "Зумер" для тех, кто родился с 1997 по 2012 год включительно.
-// Если дата рождения не попадает ни в один из этих диапазонов, функция должна печатать "Не определено".
-// Для сравнения дат используй методы isAfter(otherDate) и isBefore(otherDate) или проверку вхождения в диапазон.
-// Объекты с эталонными датами вынеси в приватные поля файла с методом identifyGeneration.
-    private val boomerStart = LocalDate.of(1946, 1, 1)
-    private val boomerEnd = LocalDate.of(1964, 12, 31)
-    private val zoomerStart = LocalDate.of(1997, 1, 1)
-    private val zoomerEnd = LocalDate.of(2012, 12, 31)
-
-    fun LocalDate.identifyGeneration() {
-        when {
-            !this.isBefore(boomerStart) && !this.isAfter(boomerEnd) ->
-                println("Бумер")
-
-            !this.isBefore(zoomerStart) && !this.isAfter(zoomerEnd) ->
-                println("Зумер")
-
-            else -> println("Не определено")
-        }
-    }
 
 //7. Создай два объекта даты: 25 февраля 2023 года и 25 февраля 2024 года.
 //Создай форматтер, который форматирует дату в месяц и день.
@@ -97,4 +75,27 @@ fun main() {
 //9. Выведи вторую отформатированную дату, прибавив к ней 10 дней. Найди отличия)))
     println(date2024.plusDays(10).format(formatter))
 
+}
+
+//6. Создайте функцию identifyGeneration, которая расширяет класс LocalDate и печатает строку,
+// определяющую, к какому поколению принадлежит человек родившийся в эту дату: "Бумер"
+// для тех, кто родился с 1946 по 1964 год включительно, и "Зумер" для тех, кто родился с 1997 по 2012 год включительно.
+// Если дата рождения не попадает ни в один из этих диапазонов, функция должна печатать "Не определено".
+// Для сравнения дат используй методы isAfter(otherDate) и isBefore(otherDate) или проверку вхождения в диапазон.
+// Объекты с эталонными датами вынеси в приватные поля файла с методом identifyGeneration.
+private val boomerStart = LocalDate.of(1946, 1, 1)
+private val boomerEnd = LocalDate.of(1964, 12, 31)
+private val zoomerStart = LocalDate.of(1997, 1, 1)
+private val zoomerEnd = LocalDate.of(2012, 12, 31)
+
+fun LocalDate.identifyGeneration() {
+    when {
+        !this.isBefore(boomerStart) && !this.isAfter(boomerEnd) ->
+            println("Бумер")
+
+        !this.isBefore(zoomerStart) && !this.isAfter(zoomerEnd) ->
+            println("Зумер")
+
+        else -> println("Не определено")
+    }
 }
